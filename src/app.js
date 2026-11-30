@@ -206,7 +206,7 @@
 
   // A picture of Steam's button so people know what to look for. Not clickable on this page.
   const LOAD_MORE_BUTTON = `<span class="steam-btn">Load More Transactions</span><span class="steam-btn-note">Steam's button, pictured. Not part of this site.</span>`;
-  const HISTORY_LINK = '<a href="https://store.steampowered.com/account/history" target="_blank" rel="noopener noreferrer">store.steampowered.com/account/history&nbsp;↗</a>';
+  const HISTORY_LINK = '<a href="https://store.steampowered.com/account/history?l=english" target="_blank" rel="noopener noreferrer">store.steampowered.com/account/history&nbsp;↗</a>';
   const COPY_AGAIN = `Press <kbd>${MOD}</kbd>+<kbd>A</kbd> then <kbd>${MOD}</kbd>+<kbd>C</kbd> on that page, and paste here again.`;
 
   // Static, trusted HTML only. Nothing from the paste goes in here.
@@ -243,7 +243,7 @@
     unreadable: {
       title: 'We found rows but couldn\'t make sense of them',
       body: 'Steam may have changed how the page is laid out. That one\'s on us, not you.',
-      fix: ['Is Steam showing another language? This site only reads the English page. Switch Steam to English for a moment in <a href="https://store.steampowered.com/account/languagepreferences" target="_blank" rel="noopener noreferrer">language preferences&nbsp;↗</a>, copy again, then switch back.', 'Try copying again in a different browser (Chrome or Firefox).', 'If it still fails, Steam has probably changed the page and this site needs an update. <a href="https://github.com/tylrae/steam-damage/issues/new?template=problem.yml" target="_blank" rel="noopener noreferrer">Let us know&nbsp;↗</a> (please leave your history out of it).'],
+      fix: [`Is Steam showing another language? This site only reads the English page. Open ${HISTORY_LINK} (it always opens in English), then copy again.`, 'Try copying again in a different browser (Chrome or Firefox).', 'If it still fails, Steam has probably changed the page and this site needs an update. <a href="https://github.com/tylrae/steam-damage/issues/new?template=problem.yml" target="_blank" rel="noopener noreferrer">Let us know&nbsp;↗</a> (please leave your history out of it).'],
     },
     spreadsheet: {
       title: 'Spreadsheet files can\'t be opened directly',

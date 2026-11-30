@@ -466,7 +466,7 @@
     const warnings = [];
     const warn = (code, message) => warnings.push({ code, message });
     if (!entries.length && (text.trim() || html)) {
-      warn('no-rows', "Couldn't find any transactions. Copy from store.steampowered.com/account/history, with Steam's language set to English.");
+      warn('no-rows', "Couldn't find any transactions. Copy from store.steampowered.com/account/history?l=english (that link shows the page in English).");
     }
     if (/load\s+more\s+transactions/i.test(`${text} ${html}`)) { // the button's words: a finished history has none
       warn('load-more', 'The paste still contains a "Load More Transactions" button, so older history is missing. Click it on Steam until it disappears, then copy again.');
