@@ -243,7 +243,7 @@
     unreadable: {
       title: 'We found rows but couldn\'t make sense of them',
       body: 'Steam may have changed how the page is laid out. That one\'s on us, not you.',
-      fix: ['Try copying again in a different browser (Chrome or Firefox).', 'If it still fails, Steam has probably changed the page and this site needs an update. <a href="https://github.com/tylrae/steam-damage/issues/new?template=problem.yml" target="_blank" rel="noopener noreferrer">Let us know&nbsp;↗</a> (please leave your history out of it).'],
+      fix: ['Is Steam showing another language? This site only reads the English page. Switch Steam to English for a moment in <a href="https://store.steampowered.com/account/languagepreferences" target="_blank" rel="noopener noreferrer">language preferences&nbsp;↗</a>, copy again, then switch back.', 'Try copying again in a different browser (Chrome or Firefox).', 'If it still fails, Steam has probably changed the page and this site needs an update. <a href="https://github.com/tylrae/steam-damage/issues/new?template=problem.yml" target="_blank" rel="noopener noreferrer">Let us know&nbsp;↗</a> (please leave your history out of it).'],
     },
     spreadsheet: {
       title: 'Spreadsheet files can\'t be opened directly',
