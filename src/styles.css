@@ -56,6 +56,12 @@ main { flex: 1; width: 100%; max-width: 560px; margin: 0 auto; padding: 8px 16px
   body[data-screen="start"] main, body[data-screen="start"] .top { max-width: 1000px; }
   body[data-screen="start"] #start > :not(.hero) { max-width: 528px; }
   .hero { display: grid; grid-template-columns: minmax(0, 528px) 1fr; gap: 56px; align-items: center; }
+  /* The FAQ sits beside the steps, under the sample cards, so the right side isn't left empty. */
+  #start { display: grid; grid-template-columns: minmax(0, 528px) minmax(0, 1fr); column-gap: 56px; align-items: start; }
+  #start > .hero { grid-column: 1 / -1; grid-row: 1; }
+  #start > .steps-title { grid-column: 1; grid-row: 2; }
+  #start > .steps { grid-column: 1; grid-row: 3; }
+  body[data-screen="start"] #start > .faq { grid-column: 2; grid-row: 2 / span 2; max-width: none; margin-top: 36px; }
 }
 .peek { margin: 28px 0 0; text-align: center; }
 .fan { position: relative; height: 300px; }
@@ -67,7 +73,7 @@ main { flex: 1; width: 100%; max-width: 560px; margin: 0 auto; padding: 8px 16px
 .peek:hover .fan canvas:nth-child(2) { transform: translateX(-50%) translateY(-8px); }
 .peek:hover .fan canvas:nth-child(3) { transform: translateX(4%) rotate(13deg) translateY(22px); }
 .peek figcaption { margin-top: 8px; font: 700 14px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-.peek figcaption small { display: block; font: 400 12px var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); margin-top: 2px; }
+.peek figcaption small { display: block; font: 400 13px var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); margin-top: 2px; }
 @media (min-width: 1000px) {
   .peek { margin: 0; }
   .fan { height: 420px; }
@@ -96,7 +102,7 @@ a { color: inherit; }
 .logo-stamp { display: block; position: relative; font: 800 16px var(--mono); letter-spacing: .12em; color: #d6452f; border: 2.5px solid #d6452f; outline: 1px solid #d6452f; outline-offset: 2px; border-radius: 3px; padding: 4px 9px 3px; white-space: nowrap; transform: rotate(-4deg); }
 /* Small phones: shrink it a touch so the header stays on one line. */
 @media (max-width: 400px) { .logo { padding: 6px 10px 11px; } .logo-stamp { font-size: 13px; letter-spacing: .08em; padding: 3px 7px 2px; } }
-.badge { display: inline-block; font-size: 12px; color: var(--muted); border: 1px solid currentColor; border-radius: 999px; padding: 2px 10px; white-space: nowrap; margin-top: 8px; }
+.badge { display: inline-block; font-size: 13px; color: var(--muted); border: 1px solid currentColor; border-radius: 999px; padding: 2px 10px; white-space: nowrap; margin-top: 8px; }
 .currency select {
   font: 600 14px var(--mono);
   color: var(--ink);
@@ -109,7 +115,7 @@ a { color: inherit; }
 }
 .currency select option { color: #1d1c1a; background: #fff; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-footer { max-width: 560px; margin: 0 auto; padding: 24px 16px 32px; color: var(--muted); font-size: 12px; text-align: center; }
+footer { max-width: 640px; margin: 0 auto; padding: 24px 16px 32px; color: var(--muted); font-size: 13px; text-align: center; }
 footer p { margin: 4px 0; }
 footer a { color: var(--ink); }
 
@@ -153,6 +159,7 @@ h1 em { font-style: normal; color: var(--accent); }
 /* Steps 3 and 4: big keyboard keys. */
 .steps .keys { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 12px 0 2px; font: 700 14px var(--mono); color: var(--paper-muted); }
 .key { display: inline-grid; place-items: center; min-width: 40px; height: 40px; padding: 0 10px; background: #fff; color: var(--paper-ink); border: 1px solid var(--rule); border-bottom-width: 4px; border-radius: 7px; font: 700 15px var(--mono); }
+.combo { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; } /* Ctrl + C never splits across lines */
 .keys .then { margin: 0 6px; font-family: var(--sans); font-weight: 400; }
 kbd {
   font: 600 12px var(--mono);
@@ -256,6 +263,7 @@ button:active { transform: translateY(1px); }
 .stage canvas { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, .18); }
 .deck-actions { justify-content: center; margin-top: 16px; }
 .deck-actions button[disabled] { opacity: .35; cursor: default; }
+@media (max-width: 440px) { .deck-actions { gap: 8px; } .deck-actions button { padding-left: 14px; padding-right: 14px; } }
 .copy-note { text-align: center; min-height: 1.4em; margin: 8px 0 0; color: var(--ink); }
 .copy-note:empty { display: none; }
 .deck-note { text-align: center; }
@@ -263,7 +271,7 @@ button:active { transform: translateY(1px); }
 
 /* Steam's "Load More Transactions" button, redrawn so people recognise it. Not clickable here. */
 /* It copies Steam's look on purpose so people spot the real button; the note says it's only a picture. */
-.steam-btn-note { display: block; margin: 0 0 4px; font-size: 12px; color: var(--paper-muted); }
+.steam-btn-note { display: block; margin: 0 0 4px; font-size: 13px; color: var(--paper-muted); }
 .steam-btn {
   display: block;
   max-width: 320px;
